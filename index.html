@@ -745,7 +745,7 @@
       #research .selected-work-filter[data-category="low-level"] { --topic-filter-color: #b45d36; }
       #research .selected-work-filter[data-category="3d"] { --topic-filter-color: #3a66a8; }
       #research .selected-work-filter[data-category="watermark"] { --topic-filter-color: #a04470; }
-      #research .selected-work-filter[data-category="iqa"] { --topic-filter-color: #7653a6; }
+      #research .selected-work-filter[data-category="agent"] { --topic-filter-color: #7653a6; }
       #research .selected-work-filter[data-category="detection"] { --topic-filter-color: #3f7a57; }
 
       [data-theme="dark"] #research .selected-work-filter[data-category="all"] { --topic-filter-color: #74aebd; }
@@ -753,7 +753,7 @@
       [data-theme="dark"] #research .selected-work-filter[data-category="low-level"] { --topic-filter-color: #f0ae84; }
       [data-theme="dark"] #research .selected-work-filter[data-category="3d"] { --topic-filter-color: #91c2ed; }
       [data-theme="dark"] #research .selected-work-filter[data-category="watermark"] { --topic-filter-color: #e29ac1; }
-      [data-theme="dark"] #research .selected-work-filter[data-category="iqa"] { --topic-filter-color: #c3a5e8; }
+      [data-theme="dark"] #research .selected-work-filter[data-category="agent"] { --topic-filter-color: #c3a5e8; }
       [data-theme="dark"] #research .selected-work-filter[data-category="detection"] { --topic-filter-color: #8bc59c; }
 
       #research .selected-work-filter:hover {
@@ -1956,7 +1956,8 @@
         .bibtex-modal {
           display: none;
           position: fixed;
-          z-index: 1000;
+          z-index: 1300;
+          overflow-y: auto;
           left: 0;
           top: 0;
           width: 100%;
@@ -1980,6 +1981,7 @@
 
         .bibtex-content h3 {
           color: var(--text-primary) !important;
+          padding-right: 1.5rem;
         }
 
         /* BibTeX title specifically white in light mode */
@@ -2010,6 +2012,7 @@
           font-family: 'Courier New', monospace;
           font-size: 0.9rem;
           white-space: pre-wrap;
+          overflow-wrap: anywhere;
           max-height: 400px;
           overflow-y: auto;
           margin-top: 15px;
@@ -2991,6 +2994,9 @@
               <hr style="border: none; border-top: 1px solid var(--border-color); margin-bottom: 20px;">
               <div class="news-glass">
                 <ul>
+                  <li>➤ [12/2026]: <strong>"MarkCleaner"</strong> has been accepted for publication in IEEE TIP!</li>
+                  <li>➤ [12/2026]: Introducing <strong>"RL-3A"</strong> for joint 3A camera control!</li>
+                  <li>➤ [11/2026]: Our work <strong>"TextCanvasBench"</strong> is available on arXiv!</li>
                   <li>➤ [09/2026]: Codes for <strong>"3D-USE" and "MarkCleaner"</strong> are released!</li>
                   <li>➤ [08/2026]: Our work <strong>"3D-USE"</strong> is available on arXiv!</li>
                   <li>➤ [08/2026]: Code for <strong>"W2WDiff"</strong> is released!</li>
@@ -3100,7 +3106,7 @@
                 <button class="filter-btn selected-work-filter" data-category="low-level" aria-pressed="false">Low-level</button>
                 <button class="filter-btn selected-work-filter" data-category="3d" aria-pressed="false">3D</button>
                 <button class="filter-btn selected-work-filter" data-category="watermark" aria-pressed="false">Watermark</button>
-                <button class="filter-btn selected-work-filter" data-category="iqa" aria-pressed="false">IQA</button>
+                <button class="filter-btn selected-work-filter" data-category="agent" aria-pressed="false">Agent</button>
                 <button class="filter-btn selected-work-filter" data-category="detection" aria-pressed="false">Detection</button>
               </div>
 
@@ -3128,7 +3134,7 @@
                 </article>
               </div>
 
-              <div class="research-glass key-work" data-publication-key="3duir" data-categories="underwater 3d">
+              <div class="research-glass key-work" data-publication-key="3duir" data-categories="underwater 3d" data-show-metrics>
                 <article class="columns is-vcentered">
                   <div class="column is-4">
                     <figure class="image">
@@ -3152,7 +3158,7 @@
                 </article>
               </div>
 
-              <div class="research-glass key-work" data-publication-key="markcleaner" data-categories="watermark">
+              <div class="research-glass key-work" data-publication-key="markcleaner" data-categories="watermark" data-show-metrics>
                 <article class="columns is-vcentered">
                   <div class="column is-4">
                     <figure class="image">
@@ -3199,6 +3205,52 @@
                 </article>
               </div>
 
+              <div class="research-glass" data-publication-key="rl-3a" data-categories="low-level">
+                <article class="columns is-vcentered">
+                  <div class="column is-4">
+                    <figure class="image">
+                      <img src="./images/research/rl-3a.png" width="984" height="335" loading="lazy" decoding="async" alt="How exposure, focus and white balance interact in RL-3A camera control">
+                    </figure>
+                  </div>
+                  <div class="column">
+                    <div class="content">
+                      <p>
+                        <b>RL-3A: Reinforcement Learning for Joint 3A Camera Control</b><br>
+                        RL-3A uses reinforcement learning to coordinate autofocus, autoexposure, and auto white balance while accounting for the camera's image processing pipeline.
+                      </p>
+                      <div class="research-links">
+                        <a href="https://c-pupil.github.io/#rl-3a" target="_blank" rel="noopener">[Overview]</a>
+                      </div>
+                    </div>
+                  </div>
+                </article>
+              </div>
+
+              <div class="research-glass" data-publication-key="textcanvasbench" data-categories="agent">
+                <article class="columns is-vcentered">
+                  <div class="column is-4">
+                    <figure class="image">
+                      <a href="https://arxiv.org/html/2611.38066v1#S1.F1" target="_blank" rel="noopener" title="TextCanvasBench, Figure 1. Qianqian Zhao et al., resized under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)">
+                        <img src="./images/research/textcanvasbench.jpg" width="1080" height="559" loading="lazy" decoding="async" alt="TextCanvasBench compares five models on a simple travel poster and a detailed travel guide">
+                      </a>
+                    </figure>
+                  </div>
+                  <div class="column">
+                    <div class="content">
+                      <p>
+                        <b>TextCanvasBench: A Comprehensive Benchmark for Complex and Long-Text Image Generation</b><br>
+                        TextCanvasBench tests how well image generators reproduce long passages and arrange text across complex layouts, from posters to slides, using 1,600 examples across eight domains.
+                      </p>
+                      <div class="research-links">
+                        <a href="https://arxiv.org/abs/2611.38066v1" target="_blank" rel="noopener">[Paper]</a>
+                        <a href="https://github.com/nqian1/TEXTCANVASBENCH" target="_blank" rel="noopener">[Code]</a>
+                        <a href="#" onclick="showBibTeX('textcanvasbench'); return false;">[BibTeX]</a>
+                      </div>
+                    </div>
+                  </div>
+                </article>
+              </div>
+
               <div class="research-glass" data-publication-key="w2wdiff" data-categories="underwater low-level">
                 <article class="columns is-vcentered">
                   <div class="column is-4">
@@ -3224,7 +3276,7 @@
                 </article>
               </div>
 
-              <div class="research-glass" data-publication-key="vida-ugc" data-categories="iqa">
+              <div class="research-glass" data-publication-key="vida-ugc" data-categories="agent">
                 <article class="columns is-vcentered">
                   <div class="column is-4">
                     <figure class="image">
@@ -3385,6 +3437,36 @@
 
             <!--List of publications-->
 
+            <div class="publication-glass publication-item first-author-paper" data-publication-key="markcleaner" data-year="2026">
+              <div class="content">
+                <p>
+                  <b><a href="https://arxiv.org/abs/2602.01513" target="_blank" rel="noopener">MarkCleaner: High-Fidelity Watermark Removal via Imperceptible Micro-Geometric Perturbation</a></b><br>
+                  IEEE Transactions on Image Processing (IF=15.3, JCR Q1), 2026<br>
+                  Xiaoxi Kong, <b style="color: #2563eb;">Jieyu Yuan</b>, Pengdi Chen, Yuanlin Zhang, Chongyi Li, <b>Bin Li</b><sup>#</sup>.
+                </p>
+              </div>
+            </div>
+
+            <div class="publication-glass publication-item first-author-paper" data-publication-key="rl-3a" data-year="2026">
+              <div class="content">
+                <p>
+                  <b><a href="https://c-pupil.github.io/#rl-3a" target="_blank" rel="noopener" title="RL-3A overview on Yuanlin Zhang's homepage">RL-3A: Reinforcement Learning for Joint 3A Camera Control</a></b><br>
+                  Manuscript, 2026<br>
+                  Yuanlin Zhang, Chun-Le Guo, Xiaoxia Xing, <b style="color: #2563eb;">Jieyu Yuan</b>, Jianxiang Zhang, Zikun Liu, Hyunhee Park, Hyungju Chun, Chongyi Li.
+                </p>
+              </div>
+            </div>
+
+            <div class="publication-glass publication-item" data-publication-key="textcanvasbench" data-year="2026">
+              <div class="content">
+                <p>
+                  <b><a href="https://arxiv.org/abs/2611.38066v1" target="_blank" rel="noopener">TextCanvasBench: A Comprehensive Benchmark for Complex and Long-Text Image Generation</a></b><br>
+                  arXiv preprint arXiv:2611.38066, 2026<br>
+                  Qianqian Zhao<sup>*</sup>, Fan Li<sup>*</sup>, Yuanlin Zhang, Yuan Wang, Renjing Pei, <b style="color: #2563eb;">Jieyu Yuan</b>, <b>Chun-Le Guo</b><sup>#</sup>.
+                </p>
+              </div>
+            </div>
+
             <div class="publication-glass publication-item first-author-paper" data-publication-key="3duse" data-year="2026">
               <div class="content">
                 <p>
@@ -3399,7 +3481,7 @@
               <div class="content">
                 <p>
                   <b><a class="publication-title-single-line" href="https://arxiv.org/abs/2505.21238" target="_blank">3D-UIR: 3D Gaussian for Underwater 3D Scene Reconstruction via Physics Based Appearance-Medium Decoupling</a></b><br>
-                  IEEE Transactions on Image Processing (IF=13.7, JCR Q1), 2026<br>
+                  IEEE Transactions on Image Processing (IF=15.3, JCR Q1), 2026<br>
                   <b style="color: #2563eb;">Jieyu Yuan</b>, Yujun Li, Yuanlin Zhang, Chunle Guo, Xiongxin Tang, Ruixing Wang, <b>Chongyi Li</b><sup>#</sup>.
                 </p>
               </div>
@@ -3411,16 +3493,6 @@
                   <b><a href="https://doi.org/10.1109/TCSVT.2026.3676184" target="_blank">SLIM: Stable Latent Integration for Robust Watermark in Diffusion Model</a></b><br>
                   IEEE Transactions on Circuits and Systems for Video Technology (IF=11.1, JCR Q1), 2026<br>
                   Xiaoxi Kong, Pengdi Chen, <b>Bin Li</b><sup>#</sup>, <b style="color: #2563eb;">Jieyu Yuan</b>, Zhanchuan Cai, Hao Wu, Lifeng Liang.
-                </p>
-              </div>
-            </div>
-
-            <div class="publication-glass publication-item first-author-paper" data-publication-key="markcleaner" data-year="2026">
-              <div class="content">
-                <p>
-                  <b><a href="https://arxiv.org/abs/2602.01513" target="_blank">MarkCleaner: High-Fidelity Watermark Removal via Imperceptible Micro-Geometric Perturbation</a></b><br>
-                  arXiv preprint arXiv:2602.01513, 2026<br>
-                  Xiaoxi Kong, <b style="color: #2563eb;">Jieyu Yuan</b><sup>#</sup>, Pengdi Chen, Yuanlin Zhang, Chongyi Li, <b>Bin Li</b><sup>#</sup>.
                 </p>
               </div>
             </div>
@@ -3605,15 +3677,16 @@
 
             <!--Research Projects-->
             <div class="glass-section fade-in-up" id="projects">
-              <h2 class="section-title">💰 Research Projects</h2>
+              <h2 class="section-title">💰 Research Projects &amp; Grants</h2>
               <hr style="border: none; border-top: 1px solid var(--border-color); margin-bottom: 20px;">
               <div class="section-content-glass">
                 <ul>
-                  <li><span class="project-period">2025-2027</span>：<span class="project-source">国家博士后海外引才专项</span>。<strong class="project-role">主持。</strong></li>
-                  <li><span class="project-period">2026/01-2028/12</span>：基于高斯泼溅的水下场景表征建模研究。<span class="project-source">国家自然科学基金青年科学基金项目（C类）</span>，项目编号：<span class="project-id">62501312</span>。<strong class="project-role">主持。</strong></li>
-                  <li><span class="project-period">2026/01-2027/09</span>：水下异质退化场景多源增强与目标检测技术研究。<span class="project-source">中国博士后科学基金天津联合资助项目</span>，项目编号：<span class="project-id">2025T022TJ</span>。<strong class="project-role">主持。</strong></li>
-                  <li><span class="project-period">2025/12-2027/09</span>：前馈网络驱动的水下三维场景清晰化与建模研究。<span class="project-source">中国博士后科学基金第78批面上资助</span>，项目编号：<span class="project-id">2025M781478</span>。<strong class="project-role">主持。</strong></li>
-                  <li><span class="project-period">2025/10-2028/09</span>：面向AI+文旅的沉浸式视频系统关键技术及应用研究，子课题：高自由度沉浸式视频采集与智能生成。<span class="project-source">天津市科技重大专项</span>，项目编号：<span class="project-id">25ZXRGGX00290</span>。<strong class="project-role">项目骨干。</strong></li>
+                  <li><span class="project-period">2025-2027</span>&ensp;<span class="project-source">国家博士后海外引才专项</span>，<strong class="project-role">主持</strong></li>
+                  <li><span class="project-period">2026/01-2028/12</span>&ensp;<span class="project-source">国家自然科学基金青年科学基金项目（C类）</span>：基于高斯泼溅的水下场景表征建模研究，项目编号：<span class="project-id">62501312</span>，<strong class="project-role">主持</strong></li>
+                  <li><span class="project-period">2026/01-2027/09</span>&ensp;<span class="project-source">中国博士后科学基金天津联合资助项目</span>：水下异质退化场景多源增强与目标检测技术研究，项目编号：<span class="project-id">2025T022TJ</span>，<strong class="project-role">主持</strong></li>
+                  <li><span class="project-period">2025/12-2027/09</span>&ensp;<span class="project-source">中国博士后科学基金第78批面上资助</span>：前馈网络驱动的水下三维场景清晰化与建模研究，项目编号：<span class="project-id">2025M781478</span>，<strong class="project-role">主持</strong></li>
+                  <li><span class="project-period">2025/10-2028/09</span>&ensp;<span class="project-source">天津市科技重大专项</span>：面向AI+文旅的沉浸式视频系统关键技术及应用研究，子课题：高自由度沉浸式视频采集与智能生成，项目编号：<span class="project-id">25ZXRGGX00290</span>，<strong class="project-role">项目骨干</strong></li>
+                  <li><span class="project-period">2026</span>&ensp;<a href="https://www.tast.org.cn/tzgg/system/2026/11/19/030028248.shtml" target="_blank" rel="noopener"><span class="project-source">天津市自然科学学术著作资助项目</span></a>：《水下计算机视觉：原理、算法与应用》，<strong class="project-role">合著（排名第二）</strong></li>
                 </ul>
               </div>
             </div>
@@ -3679,7 +3752,7 @@
     <footer class="container" >
       <hr>
       <div class="row" style="text-align: center">
-        <b style="color: var(--text-secondary) !important;">&copy; Jieyu Yuan | Last updated: September 2026</b>
+        <b style="color: var(--text-secondary) !important;">&copy; Jieyu Yuan | Last updated: December 2026</b>
       </div>
     </footer>
     <button class="scroll-to-top" id="scrollToTop" type="button" aria-label="Back to top" title="Back to top">
@@ -3948,9 +4021,8 @@
           .replace(/\s+/g, ' ')
           .trim();
 
-        const venueText = card.dataset.venue || (matchedMeta
-          ? simplifyVenueText(matchedMeta.venue)
-          : '-');
+        const venue = matchedMeta?.venue || '-';
+        const venueText = card.dataset.venue || (card.hasAttribute('data-show-metrics') ? venue : simplifyVenueText(venue));
         const tldrText = card.dataset.tldr || extractFirstSentence(descriptionText);
 
         summaryParagraph.innerHTML = `
@@ -4412,7 +4484,16 @@
       'markcleaner': `@article{kong2026markcleaner,
   title={MarkCleaner: High-Fidelity Watermark Removal via Imperceptible Micro-Geometric Perturbation},
   author={Kong, Xiaoxi and Yuan, Jieyu and Chen, Pengdi and Zhang, Yuanlin and Li, Chongyi and Li, Bin},
-  journal={arXiv preprint arXiv:2602.01513},
+  journal={IEEE Transactions on Image Processing},
+  year={2026},
+  note={Accepted for publication},
+  eprint={2602.01513},
+  archivePrefix={arXiv}
+}`,
+      'textcanvasbench': `@article{zhao2026textcanvasbench,
+  title={{TextCanvasBench}: A Comprehensive Benchmark for Complex and Long-Text Image Generation},
+  author={Zhao, Qianqian and Li, Fan and Zhang, Yuanlin and Wang, Yuan and Pei, Renjing and Yuan, Jieyu and Guo, Chun-Le},
+  journal={arXiv preprint arXiv:2611.38066},
   year={2026}
 }`,
       'slim': `@article{kong2026slim,
