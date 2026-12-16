@@ -73,19 +73,21 @@
         --text-primary: #3d3929;
         --text-secondary: #5d5646;
         --text-muted: #8c8577;
-        --border-color: rgba(194, 113, 79, 0.2);
-        --shadow-color: rgba(194, 113, 79, 0.15);
+        --border-color: rgba(70, 116, 159, 0.18);
+        --shadow-color: rgba(51, 97, 140, 0.12);
         --accent-color: #c2714f;
         --gradient-start: rgba(194, 113, 79, 0.14);
         --gradient-end: rgba(194, 113, 79, 0.02);
         --page-gradient-top: rgba(255, 255, 255, 0.06);
         --page-gradient-mid: rgba(194, 113, 79, 0.11);
         --page-gradient-bottom: rgba(83, 62, 49, 0.2);
-        --hover-bg: rgba(194, 113, 79, 0.08);
+        --surface-tint: 84, 148, 209;
+        --hover-bg: rgba(var(--surface-tint), 0.08);
         --card-bg: rgba(255, 255, 255, 0.7);
+        --card-hover-accent: rgb(var(--surface-tint));
         --scrollbar-thumb: rgba(194, 113, 79, 0.35);
-        --menu-hover-bg: rgba(194, 113, 79, 0.12);
-        --menu-active-bg: rgba(194, 113, 79, 0.18);
+        --menu-hover-bg: rgba(var(--surface-tint), 0.1);
+        --menu-active-bg: rgba(var(--surface-tint), 0.17);
         --project-source-color: #3f6f68;
         --project-id-color: #6f5d91;
         --selected-title-color: #8a4936;
@@ -126,6 +128,7 @@
         --page-gradient-bottom: rgba(2, 10, 15, 0.36);
         --hover-bg: rgba(116, 174, 189, 0.11);
         --card-bg: rgba(21, 45, 57, 0.72);
+        --card-hover-accent: var(--selected-venue-color);
         --scrollbar-thumb: rgba(116, 174, 189, 0.38);
         --menu-hover-bg: rgba(116, 174, 189, 0.14);
         --menu-active-bg: rgba(116, 174, 189, 0.21);
@@ -1582,7 +1585,6 @@
       }
 
       .section-content-glass {
-        --card-hover-accent: var(--accent-color);
         padding: 0.9rem 1rem;
         background: var(--card-bg);
         backdrop-filter: blur(8px);
@@ -1591,16 +1593,6 @@
         border-radius: 8px;
         box-shadow: 0 5px 16px var(--shadow-color);
         transition: background 0.32s ease, box-shadow 0.32s ease, transform 0.32s ease;
-      }
-
-      .education-glass,
-      .section-content-glass {
-        --card-hover-accent: var(--accent-color);
-      }
-
-      [data-theme="dark"] .education-glass,
-      [data-theme="dark"] .section-content-glass {
-        --card-hover-accent: var(--selected-venue-color);
       }
 
       .education-glass:hover,
@@ -1756,12 +1748,6 @@
       .project-source {
         color: var(--text-primary);
         font-weight: 700;
-      }
-
-      #projects a.project-source {
-        color: var(--text-primary) !important;
-        text-decoration: underline dotted var(--text-muted);
-        text-underline-offset: 4px;
       }
 
       .project-id {
@@ -4065,7 +4051,7 @@
                     <span class="project-period">2026</span>
                     <div class="project-entry">
                       <div class="project-heading">
-                        <a class="project-source" href="https://www.tast.org.cn/tzgg/system/2026/11/19/030028248.shtml" target="_blank" rel="noopener">天津市自然科学学术著作资助项目</a>
+                        <span class="project-source">天津市自然科学学术著作资助项目</span>
                         <strong class="project-role">合著（排名第二）</strong>
                       </div>
                       <div class="project-description">《水下计算机视觉：原理、算法与应用》</div>
