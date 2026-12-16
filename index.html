@@ -31,6 +31,28 @@
       document.documentElement.setAttribute('data-theme', initialTheme);
     })();
   </script>
+  <script>
+    (function trackHomepageVisit() {
+      // Public Umami Website ID, not an API key. Leave empty to disable tracking.
+      const websiteId = '12704629-af28-43c7-9cbe-f8c262bb6a98';
+      if (!websiteId || location.origin !== 'https://jieyu-yuan.github.io') return;
+      if (location.pathname !== '/' && location.pathname !== '/index.html') return;
+      if (navigator.doNotTrack === '1' || navigator.globalPrivacyControl) return;
+
+      const tracker = document.createElement('script');
+      tracker.async = true;
+      tracker.src = 'https://cloud.umami.is/script.js';
+      tracker.referrerPolicy = 'no-referrer';
+      tracker.dataset.websiteId = websiteId;
+      tracker.dataset.autoTrack = 'false';
+      tracker.dataset.fetchCredentials = 'omit';
+      // Send one pageview without URL parameters, referrer or interaction events.
+      tracker.onload = () => window.umami?.track({
+        website: websiteId, hostname: location.hostname, url: '/'
+      });
+      document.head.appendChild(tracker);
+    })();
+  </script>
   <link href="css/bootstrap.css" rel='stylesheet' type='text/css' />
   <link rel="shortcut icon" type="image/x-icon" href="images/misc/logo.jpg">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Jost:wght@500;600;700&family=Lora:wght@600;700&family=Noto+Serif+SC:wght@600;700&display=swap" rel="stylesheet">
@@ -45,8 +67,8 @@
     <style>
       :root {
         color-scheme: light;
-        --bg-primary: #faf9f7;
-        --bg-secondary: rgba(250, 249, 247, 0.82);
+        --bg-primary: #f8fbfe;
+        --bg-secondary: rgba(248, 251, 254, 0.82);
         --bg-glass: rgba(255, 255, 255, 0.72);
         --text-primary: #3d3929;
         --text-secondary: #5d5646;
@@ -78,6 +100,7 @@
         --topic-3d-color: #5f7f2a;
         --topic-aigc-color: #9d3f86;
         --topic-security-color: #b4473f;
+        --topic-agent-color: #7653a6;
         --topic-underwater-gradient: linear-gradient(120deg, #2055a1 0%, #69a6e6 50%, #2055a1 100%);
         --topic-low-level-gradient: linear-gradient(120deg, #875817 0%, #d8a84c 50%, #875817 100%);
         --topic-3d-gradient: linear-gradient(120deg, #4f7426 0%, #9bcf55 50%, #4f7426 100%);
@@ -120,6 +143,7 @@
         --topic-3d-color: #b7df72;
         --topic-aigc-color: #ee9bd5;
         --topic-security-color: #ff9a8e;
+        --topic-agent-color: #c3a5e8;
         --topic-underwater-gradient: linear-gradient(120deg, #68a8df 0%, #c7e7ff 50%, #68a8df 100%);
         --topic-low-level-gradient: linear-gradient(120deg, #d9a553 0%, #ffe2a6 50%, #d9a553 100%);
         --topic-3d-gradient: linear-gradient(120deg, #8fca54 0%, #d8f6a4 50%, #8fca54 100%);
@@ -650,6 +674,19 @@
         line-height: 1;
       }
 
+      @media (max-width: 550px) {
+        .scroll-to-top {
+          right: max(4px, env(safe-area-inset-right));
+          width: 32px;
+          height: 32px;
+        }
+        .scroll-to-top::before {
+          content: "";
+          position: absolute;
+          inset: -6px;
+        }
+      }
+
       .red {
         color: rgb(238, 76, 44);
         font-style: normal;
@@ -741,19 +778,15 @@
       }
 
       #research .selected-work-filter[data-category="all"] { --topic-filter-color: #8a4936; }
-      #research .selected-work-filter[data-category="underwater"] { --topic-filter-color: #117a7a; }
-      #research .selected-work-filter[data-category="low-level"] { --topic-filter-color: #b45d36; }
-      #research .selected-work-filter[data-category="3d"] { --topic-filter-color: #3a66a8; }
-      #research .selected-work-filter[data-category="watermark"] { --topic-filter-color: #a04470; }
-      #research .selected-work-filter[data-category="agent"] { --topic-filter-color: #7653a6; }
+      #research .selected-work-filter[data-category="underwater"] { --topic-filter-color: var(--topic-underwater-color); }
+      #research .selected-work-filter[data-category="low-level"] { --topic-filter-color: var(--topic-low-level-color); }
+      #research .selected-work-filter[data-category="3d"] { --topic-filter-color: var(--topic-3d-color); }
+      #research .selected-work-filter[data-category="watermark"] { --topic-filter-color: var(--topic-security-color); }
+      #research .selected-work-filter[data-category="agent"] { --topic-filter-color: var(--topic-agent-color); }
+      #research .selected-work-filter[data-category="aigc"] { --topic-filter-color: var(--topic-aigc-color); }
       #research .selected-work-filter[data-category="detection"] { --topic-filter-color: #3f7a57; }
 
       [data-theme="dark"] #research .selected-work-filter[data-category="all"] { --topic-filter-color: #74aebd; }
-      [data-theme="dark"] #research .selected-work-filter[data-category="underwater"] { --topic-filter-color: #72d2c6; }
-      [data-theme="dark"] #research .selected-work-filter[data-category="low-level"] { --topic-filter-color: #f0ae84; }
-      [data-theme="dark"] #research .selected-work-filter[data-category="3d"] { --topic-filter-color: #91c2ed; }
-      [data-theme="dark"] #research .selected-work-filter[data-category="watermark"] { --topic-filter-color: #e29ac1; }
-      [data-theme="dark"] #research .selected-work-filter[data-category="agent"] { --topic-filter-color: #c3a5e8; }
       [data-theme="dark"] #research .selected-work-filter[data-category="detection"] { --topic-filter-color: #8bc59c; }
 
       #research .selected-work-filter:hover {
@@ -890,6 +923,7 @@
       .publications-scholar-link {
         display: inline-flex;
         align-items: center;
+        gap: 0.35rem;
         font-family: "Jost", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
         font-size: 0.95rem;
         line-height: 1.25;
@@ -897,21 +931,18 @@
         padding-bottom: 0.06em;
         letter-spacing: 0;
         text-decoration: none !important;
-        background: linear-gradient(90deg, #4285f4 0%, #4285f4 28%, #ea4335 42%, #fbbc05 64%, #34a853 84%);
-        -webkit-background-clip: text;
-        background-clip: text;
-        color: transparent !important;
+        color: var(--intro-affiliation-color) !important;
       }
 
       .publications-scholar-link:hover {
-        filter: brightness(0.9) saturate(1.15);
+        text-decoration: underline !important;
       }
 
       .publications-title-group {
         display: inline-flex;
-        align-items: baseline;
-        flex-wrap: nowrap;
-        gap: 0.35rem;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 0.35rem 0.8rem;
         min-width: 0;
         white-space: nowrap;
       }
@@ -1034,7 +1065,7 @@
         color: var(--text-primary) !important;
       }
 
-      #intro a {
+      #intro p a {
         color: var(--text-secondary) !important;
         font-weight: 500;
         text-decoration: none;
@@ -1059,7 +1090,7 @@
         border-top: 1.5px solid rgba(106, 72, 52, 0.42) !important;
       }
 
-      #intro a:hover {
+      #intro p a:hover {
         color: var(--text-primary) !important;
         text-decoration: underline;
         text-underline-offset: 2px;
@@ -1623,14 +1654,74 @@
         }
       }
 
-      #projects li {
-        line-height: 1.7;
-        margin-bottom: 0.65rem;
+      #projects .section-content-glass {
+        container-type: inline-size;
       }
 
-      #projects li:last-child {
-        margin-bottom: 0;
+      #projects .project-list {
+        margin: 0;
+        padding: 0;
+        list-style: none;
       }
+
+      .project-list > li {
+        display: grid;
+        grid-template-columns: 9.5rem minmax(0, 1fr);
+        gap: 1.35rem;
+        margin: 0 !important;
+        line-height: 1.5;
+      }
+
+      .project-entry {
+        position: relative;
+        padding: 0 0 1.15rem 1.35rem;
+      }
+
+      .project-entry::before, .project-entry::after {
+        position: absolute;
+        content: "";
+        top: 0.75rem;
+        left: 0;
+        background: var(--accent-color);
+      }
+
+      .project-entry::before {
+        bottom: -0.75rem;
+        width: 1px;
+        background: var(--border-color);
+      }
+
+      .project-entry::after {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        transform: translate(-45%, -50%);
+        box-shadow: 0 0 0 4px var(--menu-hover-bg);
+      }
+
+      .project-list li:last-child .project-entry {
+        padding-bottom: 0;
+      }
+
+      .project-list li:last-child .project-entry::before {
+        display: none;
+      }
+
+      .project-heading {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: baseline;
+        gap: 0.15rem 0.8rem;
+      }
+
+      .project-description {
+        margin-top: 0.2rem;
+        font-size: 0.91rem;
+        color: var(--text-secondary);
+        text-wrap: pretty;
+      }
+
+      .project-subtopic { display: inline-block; }
 
       #awards li {
         line-height: 1.65;
@@ -1653,9 +1744,13 @@
       }
 
       .project-period {
-        color: var(--accent-color);
-        font-weight: 700;
         font-variant-numeric: tabular-nums;
+        font-weight: 600;
+        color: var(--text-secondary);
+        font-size: 0.88rem;
+        line-height: 1.5rem;
+        text-align: right;
+        white-space: nowrap;
       }
 
       .project-source {
@@ -1663,14 +1758,48 @@
         font-weight: 700;
       }
 
+      #projects a.project-source {
+        color: var(--text-primary) !important;
+        text-decoration: underline dotted var(--text-muted);
+        text-underline-offset: 4px;
+      }
+
       .project-id {
         color: var(--project-id-color);
-        font-weight: 700;
-        font-variant-numeric: tabular-nums;
+        font-family: "JetBrains Mono", monospace;
+        font-size: 0.79rem;
+        display: inline-block;
+        margin-top: 0.15rem;
       }
 
       .project-role {
-        color: var(--accent-color) !important;
+        color: var(--intro-role-color) !important;
+        font-size: 0.84rem;
+        white-space: nowrap;
+      }
+
+      @container (max-width: 600px) {
+        .project-list > li {
+          display: block;
+          position: relative;
+          padding-left: 1.25rem;
+        }
+
+        .project-period { display: block; text-align: left; font-size: 0.8rem; }
+        .project-entry { position: static; padding-left: 0; }
+        .project-entry::before, .project-entry::after { left: 0.25rem; }
+        .project-heading { display: block; text-wrap: balance; }
+        .project-role {
+          position: absolute;
+          top: 0;
+          right: 0;
+          line-height: 1.5rem;
+          font-size: 0.8rem;
+        }
+      }
+
+      @container (max-width: 340px) {
+        .project-source { font-size: 0.9rem; }
       }
 
       .service-group {
@@ -1828,12 +1957,12 @@
         text-shadow: 0 1px 2px var(--shadow-color);
       }
       
-      .menu-list {
+      #sidebar .menu-list {
         margin: 0 !important;
         padding: 0 !important;
       }
 
-      .menu-list a {
+      #sidebar .menu-list a {
         color: var(--text-secondary) !important;
         padding: 0.7rem 0.9rem !important;
         border-radius: 12px !important;
@@ -1850,7 +1979,7 @@
         backdrop-filter: blur(5px) !important;
       }
 
-      .menu-list a::before {
+      #sidebar .menu-list a::before {
         content: '';
         position: absolute;
         left: 0;
@@ -1863,12 +1992,12 @@
         z-index: -1;
       }
 
-      .menu-list a:hover::before,
-      .menu-list a.is-active::before {
+      #sidebar .menu-list a:hover::before,
+      #sidebar .menu-list a.is-active::before {
         width: 100%;
       }
 
-      .menu-list a:hover {
+      #sidebar .menu-list a:hover {
         background-color: var(--menu-hover-bg) !important;
         color: var(--text-primary) !important;
         transform: translateX(5px) !important;
@@ -1876,7 +2005,7 @@
         box-shadow: 0 4px 12px var(--shadow-color) !important;
       }
 
-      .menu-list a.is-active {
+      #sidebar .menu-list a.is-active {
         background-color: var(--menu-active-bg) !important;
         color: var(--text-primary) !important;
         font-weight: 700 !important;
@@ -2276,7 +2405,7 @@
           }
 
           #research .section-header-row .publication-view-switch {
-            flex: 0 0 100%;
+            flex: 0 0 auto;
             justify-self: start;
             margin: 0.2rem 0 0;
           }
@@ -2334,75 +2463,63 @@
 
         /* ===== PRISM-style layout + Luka tone overrides ===== */
         .quick-nav .menu-list {
-          margin: 0 !important;
-          padding: 0 !important;
-          display: flex;
-          align-items: center;
-          flex-wrap: nowrap;
-          gap: 6px;
-          margin-left: auto !important;
-          justify-content: flex-end;
-          flex: 0 1 auto;
-          width: fit-content;
-          max-width: calc(100% - 20px);
-          min-width: 0;
-          overflow-x: auto;
-          overflow-y: hidden;
-          white-space: nowrap;
-          -ms-overflow-style: none;
-          scrollbar-width: none;
-          -webkit-overflow-scrolling: touch;
-          scroll-behavior: smooth;
-          padding-bottom: 0 !important;
-        }
-
-        .quick-nav .menu-list::-webkit-scrollbar {
-          display: none;
-        }
-
-        .quick-nav .menu-list li {
-          margin: 0 !important;
+          margin: 0 0 0 auto;
+          padding: 0;
           list-style: none;
-          flex: 0 0 auto;
+          display: flex;
+          position: relative;
+          isolation: isolate;
+          gap: 4px;
         }
 
-        .quick-nav .menu-list a {
-          color: var(--text-secondary) !important;
-          padding: 0.45rem 0.85rem !important;
-          border-radius: 999px !important;
-          transition: all 0.3s ease !important;
-          display: inline-block !important;
-          text-decoration: none !important;
-          margin-bottom: 0 !important;
-          font-weight: 500 !important;
-          font-size: 0.9rem !important;
-          white-space: nowrap !important;
-          background: var(--card-bg) !important;
-          border: 1px solid var(--border-color) !important;
-          backdrop-filter: none !important;
-          -webkit-backdrop-filter: none !important;
+        .quick-nav .menu-list::before {
+          content: "";
+          position: absolute;
+          z-index: -1;
+          inset: 0 auto 0 0;
+          border-radius: 7px;
+          background: var(--menu-active-bg);
+          width: var(--active-width, 0);
+          transform: translateX(var(--active-left, 0));
         }
 
-        .quick-nav .menu-list a:hover {
-          background-color: var(--menu-hover-bg) !important;
-          color: var(--text-primary) !important;
-          transform: translateY(-1px) !important;
-          box-shadow: 0 4px 12px var(--shadow-color) !important;
+        @media (prefers-reduced-motion: no-preference) {
+          .quick-nav .menu-list.ready::before {
+            transition: transform 250ms ease, width 250ms ease;
+          }
+        }
+
+        .quick-nav .menu-list a,
+        .nav-disclosure {
+          display: block;
+          font: 500 0.89rem/1.4 "Inter", sans-serif;
+          color: var(--text-secondary);
+          padding: 0.5rem 0.76rem;
+          border: none;
+          border-radius: 7px;
+          background: transparent;
+          text-decoration: none;
+          white-space: nowrap;
+        }
+
+        .quick-nav .menu-list a:hover,
+        .quick-nav .menu-list a.is-active {
+          color: var(--intro-role-color);
+          background: transparent;
+          text-decoration: none;
         }
 
         .quick-nav .menu-list a.is-active {
-          background-color: var(--menu-active-bg) !important;
-          color: var(--text-primary) !important;
-          font-weight: 700 !important;
-          border-color: var(--accent-color) !important;
-          transform: translateY(-1px) !important;
-          box-shadow: 0 4px 15px var(--shadow-color) !important;
+          text-shadow: 0.3px 0 currentColor;
         }
 
-        .quick-nav .menu-list a:focus-visible {
+        .nav-disclosure { display: none; }
+        .quick-nav a:focus:not(:focus-visible) { outline: none; }
+        .quick-nav :focus-visible {
           outline: 2px solid var(--accent-color);
-          outline-offset: 2px;
+          outline-offset: 1px;
         }
+
 
         #sidebar {
           display: none !important;
@@ -2486,7 +2603,7 @@
           grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
           align-items: center;
           gap: clamp(0.75rem, 1.6cqw, 1rem);
-          margin: 0;
+          margin: 0 !important;
         }
 
         #research .research-glass article.columns > .column {
@@ -2500,7 +2617,14 @@
         }
 
         #research .research-glass .selected-title {
-          display: block;
+          display: flex;
+          gap: 0.6rem;
+          justify-content: space-between;
+          width: 100%;
+          padding: 0;
+          border: 0;
+          background: none;
+          cursor: pointer;
           margin-bottom: 0.3rem;
           font-size: 1rem;
           line-height: 1.4;
@@ -2511,22 +2635,141 @@
           overflow-wrap: break-word;
         }
 
+        .selected-title::after {
+          content: "";
+          flex: 0 0 0.5rem;
+          height: 0.5rem;
+          margin: 0.3em 0.22rem 0 0;
+          border: solid var(--text-muted);
+          border-width: 0 1.5px 1.5px 0;
+          transform: rotate(45deg);
+        }
+
+        .selected-title[aria-expanded="true"]::after {
+          transform: translateY(4px) rotate(225deg);
+        }
+
+        .selected-title:is(:hover, :focus-visible) > span {
+          text-decoration: underline;
+          text-underline-offset: 3px;
+        }
+
+        .paper-details {
+          margin: 0.75rem 0.35rem 0.35rem;
+          padding-top: 0.75rem;
+          border-top: 1px solid var(--border-color);
+          font-size: 0.9rem;
+          line-height: 1.6;
+          color: var(--text-secondary);
+        }
+
+        .paper-authors {
+          margin-bottom: 0.4rem;
+          font-size: 0.85rem;
+          color: var(--text-primary);
+        }
+
+        .figure-trigger {
+          display: block;
+          position: relative;
+          width: 100%;
+          padding: 0;
+          border: 0;
+          background: none;
+          cursor: zoom-in;
+        }
+        .figure-trigger .expand-icon {
+          position: absolute;
+          bottom: 4px;
+          right: 4px;
+          padding: 5px 7px;
+          background: rgba(17, 25, 30, 0.86);
+          color: white;
+          border-radius: 5px;
+          opacity: 0;
+          font-size: 0.8rem;
+        }
+        .figure-trigger:is(:hover, :focus-visible) .expand-icon { opacity: 1; }
+
+        html:has(#figureViewer[open]) { overflow: hidden; }
+        #figureViewer {
+          position: fixed;
+          inset: 0;
+          margin: auto;
+          padding: 0.8rem;
+          width: fit-content;
+          max-width: min(96vw, 1280px);
+          max-height: 94dvh;
+          border: 0;
+          border-radius: 8px;
+          background: var(--bg-primary);
+          color: var(--text-primary);
+          box-shadow: 0 16px 60px #0005;
+        }
+        #figureViewer::backdrop { background: rgba(7, 15, 19, 0.78); }
+        #figureImage {
+          display: block;
+          margin: auto;
+          width: auto;
+          max-width: 100%;
+          max-height: 70dvh;
+          background: white;
+          filter: none;
+        }
+        #figureCaption {
+          width: 0;
+          min-width: 100%;
+          font: 600 1rem/1.35 "Jost", sans-serif;
+          padding: 0.7rem 0 0.1rem;
+        }
+        .viewer-toolbar {
+          display: flex;
+          gap: 4px;
+          align-items: center;
+          font-size: 0.9rem;
+          font-variant-numeric: tabular-nums;
+          margin-bottom: 0.55rem;
+        }
+        .viewer-toolbar :is(button, a) {
+          width: 36px;
+          height: 36px;
+          display: grid;
+          place-items: center;
+          border: 0;
+          background: transparent;
+          border-radius: 6px;
+          color: var(--text-primary);
+          cursor: pointer;
+        }
+        .viewer-toolbar :is(button, a):hover { background: var(--menu-active-bg); }
+        .viewer-toolbar button:disabled { opacity: 0.35; cursor: default; }
+        #figureOriginal { margin-left: auto; }
+        @media (prefers-reduced-motion: no-preference) {
+          .selected-title::after { transition: transform 180ms ease; }
+          .figure-trigger .expand-icon { transition: opacity 160ms ease; }
+          .paper-details:not([hidden]), #figureViewer[open] {
+            animation: publicationPanelEnter 200ms ease-out;
+          }
+        }
+
         #research .research-glass .selected-title-token {
           white-space: nowrap;
         }
 
         #research .research-glass .selected-meta {
+          display: block;
           margin-bottom: 0.4rem;
           color: var(--selected-venue-color);
-          font-size: 0.93rem;
+          font-size: 0.9rem;
           line-height: 1.4;
-          font-weight: 700;
+          font-weight: 600;
           text-align: left;
           text-wrap: pretty;
           padding-right: 0.3rem;
         }
 
         #research .research-glass .selected-tldr {
+          display: block;
           margin: 0.25rem 0 0.35rem;
           color: var(--text-secondary);
           font-size: 0.88rem;
@@ -2548,32 +2791,60 @@
         #intro .research-interests {
           display: grid;
           grid-template-columns: repeat(auto-fit, minmax(min(100%, max(30%, 14rem)), 1fr));
-          column-gap: 1.4rem;
+          gap: 0.3rem 1rem;
+          list-style: none;
           margin: 1rem 0 0;
           padding: 0;
-          list-style: none;
-          font-size: 0.9rem;
-          color: var(--text-secondary);
         }
 
-        #intro .research-interests > li {
+        #intro .research-interests li { margin: 0; }
+        #intro .research-interests a {
           display: flex;
           align-items: center;
-          gap: 0.65rem;
-          margin: 0;
-          padding: 0.5rem 0;
-          border-top: 1px solid var(--border-color);
-          font-weight: 550;
+          gap: 0.7rem;
+          padding: 0.42rem 0.5rem;
+          margin-left: -0.5rem;
+          border-radius: 7px;
+          color: var(--text-secondary);
+          font-size: 0.9rem;
+          font-weight: 600;
+          text-decoration: none;
         }
 
         .research-interest-icon {
           display: grid;
           place-items: center;
-          flex: 0 0 1.75rem;
-          height: 1.75rem;
-          border-radius: 6px;
+          flex: 0 0 2.2rem;
+          height: 2.2rem;
+          border-radius: 8px;
           color: var(--interest-color);
           background: color-mix(in srgb, var(--interest-color) 10%, transparent);
+        }
+
+        .research-interest-icon svg { width: 1.35rem; height: 1.35rem; }
+        .research-interest-icon svg > :first-child {
+          stroke: color-mix(in srgb, var(--interest-color) 62%, var(--text-primary));
+        }
+
+        #intro .research-interests a:is(:hover, :focus-visible) {
+          background: color-mix(in srgb, var(--interest-color) 7%, transparent);
+          color: var(--interest-color);
+        }
+
+        @media (prefers-reduced-motion: no-preference) {
+          .research-interest-icon svg { transition: transform 200ms ease; }
+          .research-interests a:is(:hover, :focus-visible) svg {
+            transform: translateY(-2px) rotate(-6deg) scale(1.08);
+          }
+        }
+
+        @media (max-width: 550px) {
+          #intro .research-interests { grid-template-columns: 1fr 1fr; }
+          #intro .research-interests a { font-size: 0.8rem; gap: 0.45rem; line-height: 1.3; }
+          .research-interest-icon { flex-basis: 1.8rem; height: 1.8rem; }
+        }
+        @media (max-width: 359px) {
+          #intro .research-interests { grid-template-columns: 1fr; }
         }
 
         @container (max-width: 560px) {
@@ -2648,13 +2919,16 @@
         }
 
         #research .research-links a {
+          display: inline-flex;
+          align-items: center;
+          gap: 0.32rem;
           margin-right: 0;
           padding: 0;
           border: none;
           border-radius: 0;
           background: transparent;
           box-shadow: none;
-          color: var(--accent-color);
+          color: var(--intro-role-color);
           font-size: 0.86rem;
           font-weight: 600;
         }
@@ -2676,13 +2950,13 @@
           #research .research-glass .selected-title {
             margin-bottom: 0.24rem;
             max-width: 100%;
-            font-size: 0.84rem;
+            font-size: 0.94rem;
             line-height: 1.36;
           }
 
           #research .research-glass .selected-meta {
             margin-bottom: 0.32rem;
-            font-size: 0.86rem;
+            font-size: 0.84rem;
             line-height: 1.36;
           }
 
@@ -2693,7 +2967,7 @@
 
           #research .research-links {
             margin-top: 0;
-            gap: 8px;
+            gap: 6px 14px;
           }
 
           #research .research-links a {
@@ -2705,11 +2979,15 @@
           padding-top: 0;
         }
 
-        @media (max-width: 900px) {
-          body {
-            padding-top: 120px;
-          }
+        @media (min-width: 901px) and (max-width: 980px) {
+          .quick-nav .menu-list a { padding-inline: 0.5rem; }
+        }
 
+        @media (max-width: 370px) {
+          .quick-nav .nav-name-cjk { display: none; }
+        }
+
+        @media (max-width: 900px) {
           .quick-nav .quick-nav-inner {
             display: flex;
             align-items: center;
@@ -2718,28 +2996,46 @@
             padding: 10px 14px;
           }
 
-          .quick-nav .menu-list {
-            flex-wrap: nowrap;
-            overflow-x: auto;
-            white-space: nowrap;
-            width: 100%;
-            justify-content: flex-start;
-            -ms-overflow-style: none;
-            scrollbar-width: none;
-          }
-
-          .quick-nav .menu-list::-webkit-scrollbar {
-            display: none;
-          }
-
           .quick-nav .nav-name {
             font-size: 1rem !important;
           }
 
-          .quick-nav .menu-list a {
-            font-size: 0.82rem !important;
-            padding: 0.35rem 0.65rem !important;
+          .nav-disclosure {
+            margin-left: auto;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            cursor: pointer;
+            color: var(--text-primary);
+            background: var(--menu-active-bg);
+            font-size: 0.82rem;
+            padding: 0.5rem 0.6rem;
           }
+
+          .nav-disclosure[aria-expanded="false"] + .menu-list,
+          .quick-nav .menu-list::before {
+            display: none;
+          }
+
+          .quick-nav .menu-list {
+            position: absolute;
+            top: 100%;
+            right: 14px;
+            background: var(--bg-primary);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            box-shadow: 0 10px 24px var(--shadow-color);
+            flex-direction: column;
+            flex-wrap: nowrap;
+            min-width: 12rem;
+            padding: 0.4rem;
+            max-height: calc(100dvh - 70px);
+            overflow-y: auto;
+          }
+
+          .quick-nav .menu-list a { padding: 0.65rem 1rem; }
+          .quick-nav .menu-list a.is-active { background: var(--menu-active-bg); }
+
 
           .section-header-row {
             flex-wrap: wrap;
@@ -2841,7 +3137,10 @@
   <nav class="quick-nav" id="topQuickNav">
     <div class="quick-nav-inner">
       <a href="#intro" class="nav-name"><span class="nav-name-latin">Jieyu Yuan</span><span class="nav-name-cjk">（袁捷禹）</span></a>
-      <ul class="menu-list">
+      <button class="nav-disclosure" type="button" aria-expanded="false" aria-controls="navSections" title="Sections">
+        <span>About Me</span><i class="fas fa-chevron-down" aria-hidden="true"></i>
+      </button>
+      <ul class="menu-list" id="navSections">
         <li><a href="#intro">About Me</a></li>
         <li><a href="#news">News</a></li>
         <li><a href="#education">Education</a></li>
@@ -2960,30 +3259,88 @@
               <p style="text-indent: 2em; text-align: justify; line-height: 1.6;">
                 My research is rooted in <span class="intro-topic intro-topic-gradient intro-topic-low-level">Low-level Vision</span>, with a particular focus on underwater images and scenes. Over time, my research has moved beyond restoring individual images to understanding and generating visual scenes. My current work mainly focuses on <span class="intro-topic intro-topic-gradient intro-topic-underwater">Underwater Vision</span>, <span class="intro-topic intro-topic-gradient intro-topic-3d">3D Vision</span>, <span class="intro-topic intro-topic-gradient intro-topic-aigc">AIGC</span>, and <span class="intro-topic intro-topic-gradient intro-topic-security">Multimedia Security</span>.
               </p>
+              <!-- Lucide icons, see lucide-LICENSE.txt -->
               <ul class="research-interests" role="list" aria-label="Research interests">
-                <li style="--interest-color: var(--topic-underwater-color);">
-                  <span class="research-interest-icon" aria-hidden="true"><i class="fas fa-water"></i></span>
-                  <span>Underwater Vision</span>
+                <li>
+                  <a href="#research" data-topic="underwater" style="--interest-color: var(--topic-underwater-color);">
+                    <span class="research-interest-icon" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M2 6c.6.5 1.2 1 2.5 1C7 7 7 5 9.5 5c2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/>
+                        <path d="M2 12c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/>
+                        <path d="M2 18c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/>
+                      </svg>
+                    </span>
+                    Underwater Vision
+                  </a>
                 </li>
-                <li style="--interest-color: var(--topic-3d-color);">
-                  <span class="research-interest-icon" aria-hidden="true"><i class="fas fa-cube"></i></span>
-                  <span>3D Scenes &amp; Rendering</span>
+                <li>
+                  <a href="#research" data-topic="3d" style="--interest-color: var(--topic-3d-color);">
+                    <span class="research-interest-icon" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/>
+                        <path d="m3.3 7 8.7 5 8.7-5"/>
+                        <path d="M12 22V12"/>
+                      </svg>
+                    </span>
+                    3D Scenes &amp; Rendering
+                  </a>
                 </li>
-                <li style="--interest-color: var(--topic-low-level-color);">
-                  <span class="research-interest-icon" aria-hidden="true"><i class="fas fa-camera"></i></span>
-                  <span>Computational Imaging</span>
+                <li>
+                  <a href="#research" data-topic="low-level" style="--interest-color: var(--topic-low-level-color);">
+                    <span class="research-interest-icon" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M13.997 4a2 2 0 0 1 1.76 1.05l.486.9A2 2 0 0 0 18.003 7H20a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h1.997a2 2 0 0 0 1.759-1.048l.489-.904A2 2 0 0 1 10.004 4z"/>
+                        <circle cx="12" cy="13" r="3"/>
+                      </svg>
+                    </span>
+                    Computational Imaging
+                  </a>
                 </li>
-                <li style="--interest-color: var(--topic-aigc-color);">
-                  <span class="research-interest-icon" aria-hidden="true"><i class="fas fa-wand-magic-sparkles"></i></span>
-                  <span>AIGC &amp; World Models</span>
+                <li>
+                  <a href="#research" data-topic="aigc" style="--interest-color: var(--topic-aigc-color);">
+                    <span class="research-interest-icon" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z"/>
+                        <path d="M20 2v4"/>
+                        <path d="M22 4h-4"/>
+                        <circle cx="4" cy="20" r="2"/>
+                      </svg>
+                    </span>
+                    AIGC &amp; World Models
+                  </a>
                 </li>
-                <li style="--interest-color: var(--intro-affiliation-color);">
-                  <span class="research-interest-icon" aria-hidden="true"><i class="fas fa-robot"></i></span>
-                  <span>VLMs &amp; AI Agents</span>
+                <li>
+                  <a href="#research" data-topic="agent" style="--interest-color: var(--topic-agent-color);">
+                    <span class="research-interest-icon" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 8V4H8"/>
+                        <rect width="16" height="12" x="4" y="8" rx="2"/>
+                        <path d="M2 14h2"/>
+                        <path d="M20 14h2"/>
+                        <path d="M15 13v2"/>
+                        <path d="M9 13v2"/>
+                      </svg>
+                    </span>
+                    VLMs &amp; AI Agents
+                  </a>
                 </li>
-                <li style="--interest-color: var(--topic-security-color);">
-                  <span class="research-interest-icon" aria-hidden="true"><i class="fas fa-fingerprint"></i></span>
-                  <span>Multimedia Security</span>
+                <li>
+                  <a href="#research" data-topic="watermark" style="--interest-color: var(--topic-security-color);">
+                    <span class="research-interest-icon" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 10a2 2 0 0 0-2 2c0 1.02-.1 2.51-.26 4"/>
+                        <path d="M14 13.12c0 2.38 0 6.38-1 8.88"/>
+                        <path d="M17.29 21.02c.12-.6.43-2.3.5-3.02"/>
+                        <path d="M2 12a10 10 0 0 1 18-6"/>
+                        <path d="M2 16h.01"/>
+                        <path d="M21.8 16c.2-2 .131-5.354 0-6"/>
+                        <path d="M5 19.5C5.5 18 6 15 6 12a6 6 0 0 1 .34-2"/>
+                        <path d="M8.65 22c.21-.66.45-1.32.57-2"/>
+                        <path d="M9 6.8a6 6 0 0 1 9 5.2v2"/>
+                      </svg>
+                    </span>
+                    Multimedia Security
+                  </a>
                 </li>
               </ul>
             </div>
@@ -3089,7 +3446,7 @@
               <div class="section-header-row">
                 <div class="publications-title-group">
                   <h2 class="section-title">📚 Publications</h2>
-                  <a class="publications-scholar-link" href="https://scholar.google.com/citations?authuser=2&user=451OzVIAAAAJ" target="_blank" rel="noopener">[Google Scholar]</a>
+                  <a class="publications-scholar-link" href="https://scholar.google.com/citations?authuser=2&user=451OzVIAAAAJ" target="_blank" rel="noopener"><i class="fas fa-graduation-cap" aria-hidden="true"></i>Google Scholar</a>
                 </div>
                 <div class="publication-view-switch" role="tablist" aria-label="Publication view">
                   <button class="publication-view-tab active" type="button" role="tab" data-view="selected" aria-selected="true">Selected</button>
@@ -3105,6 +3462,7 @@
                 <button class="filter-btn selected-work-filter" data-category="underwater" aria-pressed="false">Underwater</button>
                 <button class="filter-btn selected-work-filter" data-category="low-level" aria-pressed="false">Low-level</button>
                 <button class="filter-btn selected-work-filter" data-category="3d" aria-pressed="false">3D</button>
+                <button class="filter-btn selected-work-filter" data-category="aigc" aria-pressed="false">AIGC</button>
                 <button class="filter-btn selected-work-filter" data-category="watermark" aria-pressed="false">Watermark</button>
                 <button class="filter-btn selected-work-filter" data-category="agent" aria-pressed="false">Agent</button>
                 <button class="filter-btn selected-work-filter" data-category="detection" aria-pressed="false">Detection</button>
@@ -3182,7 +3540,7 @@
                 </article>
               </div>
 
-              <div class="research-glass key-work" data-publication-key="slim" data-categories="watermark">
+              <div class="research-glass key-work" data-publication-key="slim" data-categories="watermark aigc">
                 <article class="columns is-vcentered">
                   <div class="column is-4">
                     <figure class="image">
@@ -3226,7 +3584,7 @@
                 </article>
               </div>
 
-              <div class="research-glass" data-publication-key="textcanvasbench" data-categories="agent">
+              <div class="research-glass" data-publication-key="textcanvasbench" data-categories="agent aigc">
                 <article class="columns is-vcentered">
                   <div class="column is-4">
                     <figure class="image">
@@ -3276,7 +3634,7 @@
                 </article>
               </div>
 
-              <div class="research-glass" data-publication-key="vida-ugc" data-categories="agent">
+              <div class="research-glass" data-publication-key="vida-ugc" data-categories="agent aigc">
                 <article class="columns is-vcentered">
                   <div class="column is-4">
                     <figure class="image">
@@ -3680,13 +4038,70 @@
               <h2 class="section-title">💰 Research Projects &amp; Grants</h2>
               <hr style="border: none; border-top: 1px solid var(--border-color); margin-bottom: 20px;">
               <div class="section-content-glass">
-                <ul>
-                  <li><span class="project-period">2025-2027</span>&ensp;<span class="project-source">国家博士后海外引才专项</span>，<strong class="project-role">主持</strong></li>
-                  <li><span class="project-period">2026/01-2028/12</span>&ensp;<span class="project-source">国家自然科学基金青年科学基金项目（C类）</span>：基于高斯泼溅的水下场景表征建模研究，项目编号：<span class="project-id">62501312</span>，<strong class="project-role">主持</strong></li>
-                  <li><span class="project-period">2026/01-2027/09</span>&ensp;<span class="project-source">中国博士后科学基金天津联合资助项目</span>：水下异质退化场景多源增强与目标检测技术研究，项目编号：<span class="project-id">2025T022TJ</span>，<strong class="project-role">主持</strong></li>
-                  <li><span class="project-period">2025/12-2027/09</span>&ensp;<span class="project-source">中国博士后科学基金第78批面上资助</span>：前馈网络驱动的水下三维场景清晰化与建模研究，项目编号：<span class="project-id">2025M781478</span>，<strong class="project-role">主持</strong></li>
-                  <li><span class="project-period">2025/10-2028/09</span>&ensp;<span class="project-source">天津市科技重大专项</span>：面向AI+文旅的沉浸式视频系统关键技术及应用研究，子课题：高自由度沉浸式视频采集与智能生成，项目编号：<span class="project-id">25ZXRGGX00290</span>，<strong class="project-role">项目骨干</strong></li>
-                  <li><span class="project-period">2026</span>&ensp;<a href="https://www.tast.org.cn/tzgg/system/2026/11/19/030028248.shtml" target="_blank" rel="noopener"><span class="project-source">天津市自然科学学术著作资助项目</span></a>：《水下计算机视觉：原理、算法与应用》，<strong class="project-role">合著（排名第二）</strong></li>
+                <ul class="project-list" role="list">
+                  <li>
+                    <span class="project-period">2026/01-2028/12</span>
+                    <div class="project-entry">
+                      <div class="project-heading">
+                        <span class="project-source">国家自然科学基金青年科学基金项目<span style="white-space: nowrap;">（C类）</span></span>
+                        <strong class="project-role">主持</strong>
+                      </div>
+                      <div class="project-description">基于高斯泼溅的水下场景表征建模研究</div>
+                      <span class="project-id">No. 62501312</span>
+                    </div>
+                  </li>
+                  <li>
+                    <span class="project-period">2026/01-2027/09</span>
+                    <div class="project-entry">
+                      <div class="project-heading">
+                        <span class="project-source">中国博士后科学基金天津联合资助项目</span>
+                        <strong class="project-role">主持</strong>
+                      </div>
+                      <div class="project-description">水下异质退化场景多源增强与目标检测技术研究</div>
+                      <span class="project-id">No. 2025T022TJ</span>
+                    </div>
+                  </li>
+                  <li>
+                    <span class="project-period">2026</span>
+                    <div class="project-entry">
+                      <div class="project-heading">
+                        <a class="project-source" href="https://www.tast.org.cn/tzgg/system/2026/11/19/030028248.shtml" target="_blank" rel="noopener">天津市自然科学学术著作资助项目</a>
+                        <strong class="project-role">合著（排名第二）</strong>
+                      </div>
+                      <div class="project-description">《水下计算机视觉：原理、算法与应用》</div>
+                    </div>
+                  </li>
+                  <li>
+                    <span class="project-period">2025/12-2027/09</span>
+                    <div class="project-entry">
+                      <div class="project-heading">
+                        <span class="project-source">中国博士后科学基金第78批面上资助</span>
+                        <strong class="project-role">主持</strong>
+                      </div>
+                      <div class="project-description">前馈网络驱动的水下三维场景清晰化与建模研究</div>
+                      <span class="project-id">No. 2025M781478</span>
+                    </div>
+                  </li>
+                  <li>
+                    <span class="project-period">2025/10-2028/09</span>
+                    <div class="project-entry">
+                      <div class="project-heading">
+                        <span class="project-source">天津市科技重大专项</span>
+                        <strong class="project-role">项目骨干</strong>
+                      </div>
+                      <div class="project-description">面向AI+文旅的沉浸式视频系统关键技术及应用研究，<span class="project-subtopic">子课题：高自由度沉浸式视频采集与智能生成</span></div>
+                      <span class="project-id">No. 25ZXRGGX00290</span>
+                    </div>
+                  </li>
+                  <li>
+                    <span class="project-period">2025-2027</span>
+                    <div class="project-entry">
+                      <div class="project-heading">
+                        <span class="project-source">国家博士后海外引才专项</span>
+                        <strong class="project-role">主持</strong>
+                      </div>
+                    </div>
+                  </li>
                 </ul>
               </div>
             </div>
@@ -3759,6 +4174,18 @@
       <i class="fas fa-angle-up top-icon" aria-hidden="true"></i>
     </button>
   </section>
+
+  <dialog id="figureViewer" aria-labelledby="figureCaption">
+    <div class="viewer-toolbar">
+      <button type="button" data-step="-1" title="Previous figure" aria-label="Previous figure"><i class="fas fa-chevron-left"></i></button>
+      <span id="figureCount"></span>
+      <button type="button" data-step="1" title="Next figure" aria-label="Next figure"><i class="fas fa-chevron-right"></i></button>
+      <a id="figureOriginal" target="_blank" rel="noopener" title="Open original image" aria-label="Open original image"><i class="fas fa-up-right-from-square"></i></a>
+      <button type="button" id="figureClose" title="Close" aria-label="Close" autofocus><i class="fas fa-xmark"></i></button>
+    </div>
+    <img id="figureImage" alt="">
+    <div id="figureCaption" aria-live="polite"></div>
+  </dialog>
 
   <!-- BibTeX Modal -->
   <div id="bibtexModal" class="bibtex-modal">
@@ -3965,7 +4392,7 @@
           titleKey: normalizeTitleKey(titleLink.textContent),
           url: titleLink.getAttribute('href') || '',
           venue: lines[1] || '-',
-          authors: lines.slice(2).join(' '),
+          authors: lines.slice(2).join(' ').replace(/\s+([,.*#])/g, '$1'),
           yearGroup: item.dataset.year || '',
           representative: item.classList.contains('first-author-paper'),
           bibtex: publicationBibtexData[key] || ''
@@ -3974,6 +4401,22 @@
 
       publicationCatalog = catalog;
     }
+
+    const paperOverviews = {
+      '3duse': 'Enhancing each underwater frame independently can make the same scene look different as the camera moves. 3D-USE transfers what a 2D enhancer learns into a shared 3D Gaussian scene. New views are rendered directly from that representation, without running the enhancer again for every frame.',
+      '3duir': 'In underwater imagery, the appearance of an object changes with the distance that light travels through water. 3D-UIR separates object appearance from the effects of the water using Gaussian appearance embeddings and distance-guided optimization. The aim is to render new viewpoints without introducing floating artifacts.',
+      markcleaner: 'Semantic watermarks can be sensitive to small changes in the spatial arrangement of image content. MarkCleaner studies this sensitivity through a 2D Gaussian representation, with an emphasis on preserving the visual quality of the image.',
+      slim: 'SLIM introduces a hidden signal during the final denoising steps of a diffusion model. LoRA-adapted residuals modify the latent representation according to a secret, so that the watermark can still be recovered after common image distortions.',
+      'rl-3a': 'A camera has to decide what to focus on, how much light to capture, and how to balance colors. A change in one setting affects what the others see. RL-3A learns to make those decisions together, taking the camera’s image processing pipeline into account.',
+      textcanvasbench: 'A model that renders a short poster title correctly may still omit paragraphs or rearrange text in a detailed travel guide. TextCanvasBench tests whether image generators can preserve both the words and their intended positions as layouts become more complex.',
+      w2wdiff: 'A model trained on one type of water can struggle when visibility or color changes. W2WDiff combines unsupervised conversion between underwater domains with diffusion in latent space to improve generalization while preserving scene content.',
+      'vida-ugc': 'An image quality score alone does not explain what went wrong. ViDA-UGC pairs images with reasoning about visible distortions, and ViDA-UGC-Bench evaluates how well models can identify and explain quality issues in user-generated and AI-generated images.',
+      cdef: 'Underwater scenes can lose both color contrast and fine detail. CDEF analyzes color differences and combines information across color spaces and spatial scales to improve contrast, saturation, and sharpness without a reference image.',
+      udmdet: 'Blur can make a target hard to distinguish from its surroundings. UDMDet learns from these ambiguous regions, combining distraction-aware features with task-aligned detection heads to locate objects directly in degraded underwater images.',
+      mfprn: 'In noisy infrared scenes, background patterns can resemble targets. MFPRN combines a Fourier branch for global context with a lightweight MLP for long-range relationships. Cascaded refinement then helps reject false detections.',
+      tebcf: 'TEBCF treats global haze and local texture loss separately. It combines contrast-based dehazing in RGB with morphological enhancement in CIELAB, then fuses the results at multiple scales to recover both broad structure and fine texture.',
+      cbm: 'Forward scattering softens object contours and obscures fine textures underwater. CBM uses two sizes of contour-based structuring elements in successive morphological operations to restore detail without relying on predefined scene priors.'
+    };
 
     function formatSelectedPublicationsText() {
       if (!publicationCatalog.size) buildPublicationCatalog();
@@ -4026,11 +4469,96 @@
         const tldrText = card.dataset.tldr || extractFirstSentence(descriptionText);
 
         summaryParagraph.innerHTML = `
-          <span class="selected-title">${formatSelectedTitle(titleText)}</span>
-          <div class="selected-meta">${escapeHtml(venueText)}</div>
-          <div class="selected-tldr"><span class="selected-meta-label">TL;DR:</span>${escapeHtml(tldrText)}</div>
+          <button type="button" class="selected-title" aria-expanded="false" aria-controls="details-${publicationKey}">
+            <span>${formatSelectedTitle(titleText)}</span>
+          </button>
+          <span class="selected-meta">${escapeHtml(venueText)}</span>
+          <span class="selected-tldr"><span class="selected-meta-label">TL;DR:</span>${escapeHtml(tldrText)}</span>
         `;
+        const details = document.createElement('div');
+        details.className = 'paper-details';
+        details.id = 'details-' + publicationKey;
+        details.hidden = true;
+        details.innerHTML = `
+          <div class="paper-authors">${escapeHtml(matchedMeta?.authors).replace(/Jieyu Yuan/g, '<strong>Jieyu Yuan</strong>').replace(/\*/g, '<sup title="Equal contribution">*</sup>').replace(/#/g, '<sup title="Corresponding author">#</sup>')}</div>
+          ${escapeHtml(paperOverviews[publicationKey] || descriptionText)}
+        `;
+        card.append(details);
+        const toggle = summaryParagraph.querySelector('.selected-title');
+        toggle.addEventListener('click', () => {
+          details.hidden = !details.hidden;
+          toggle.setAttribute('aria-expanded', String(!details.hidden));
+        });
+
+        const icons = {Paper: 'fas fa-file-lines', Project: 'fas fa-globe', Code: 'fab fa-github',
+          Data: 'fas fa-database', BibTeX: 'fas fa-quote-right', Overview: 'fas fa-globe'};
+        for (const link of card.querySelectorAll('.research-links a')) {
+          const label = link.textContent.replace(/[\[\]]/g, '').trim();
+          if (!icons[label]) continue;
+          link.innerHTML = `<i class="${icons[label]}" aria-hidden="true"></i>${escapeHtml(label)}`;
+        }
         summaryParagraph.dataset.formatted = 'true';
+      });
+    }
+
+    function initializeFigureViewer() {
+      const viewer = document.getElementById('figureViewer');
+      const image = document.getElementById('figureImage');
+      const arrows = viewer.querySelectorAll('[data-step]');
+      const cards = Array.from(document.querySelectorAll('#research .research-glass'));
+      let group = [];
+      let index = 0;
+
+      function showFigure(step) {
+        index = (index + group.length + step) % group.length;
+        const card = group[index];
+        const thumb = card.querySelector('figure img');
+        const title = card.querySelector('.selected-title').textContent.trim();
+        image.src = thumb.src;
+        image.alt = thumb.alt || title;
+        document.getElementById('figureOriginal').href = thumb.src;
+        document.getElementById('figureCaption').textContent = title;
+        document.getElementById('figureCount').textContent = (index + 1) + ' / ' + group.length;
+        arrows.forEach(button => button.disabled = group.length < 2);
+      }
+
+      cards.forEach(card => {
+        const figure = card.querySelector('figure');
+        const thumb = figure.querySelector('img');
+        const trigger = document.createElement('button');
+        trigger.type = 'button';
+        trigger.className = 'figure-trigger';
+        trigger.setAttribute('aria-haspopup', 'dialog');
+        trigger.setAttribute('aria-label', 'Enlarge figure: ' + card.querySelector('.selected-title').textContent.trim());
+        trigger.title = 'Enlarge figure';
+        trigger.innerHTML = '<span class="expand-icon" aria-hidden="true"><i class="fas fa-expand"></i></span>';
+        trigger.prepend(thumb);
+        // Keep the original figure attribution link accessible next to the paper.
+        const credit = figure.querySelector('a');
+        if (credit) {
+          credit.textContent = 'Figure source';
+          card.querySelector('.paper-details').append(' ', credit);
+        }
+        figure.replaceChildren(trigger);
+        trigger.addEventListener('click', () => {
+          group = cards.filter(item => !item.hidden);
+          index = group.indexOf(card);
+          showFigure(0);
+          viewer.showModal();
+        });
+      });
+      arrows.forEach(button => button.addEventListener('click', () => showFigure(Number(button.dataset.step))));
+      viewer.addEventListener('keydown', event => {
+        if (event.key === 'ArrowLeft') showFigure(-1);
+        if (event.key === 'ArrowRight') showFigure(1);
+      });
+      document.getElementById('figureClose').addEventListener('click', () => viewer.close());
+      viewer.addEventListener('click', event => {
+        if (event.target !== viewer) return;
+        const {left, right, top, bottom} = viewer.getBoundingClientRect();
+        if (event.clientX < left || event.clientX > right || event.clientY < top || event.clientY > bottom) {
+          viewer.close();
+        }
       });
     }
 
@@ -4039,6 +4567,17 @@
       const cards = Array.from(document.querySelectorAll('#research .research-glass'));
       if (!buttons.length || !cards.length) return;
 
+      document.querySelectorAll('.research-interests a[data-topic]').forEach(link => {
+        link.addEventListener('click', event => {
+          const filter = buttons.find(button => button.dataset.category === link.dataset.topic);
+          if (!filter || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+          event.preventDefault();
+          document.querySelector('.publication-view-tab[data-view="selected"]').click();
+          filter.click();
+          filter.focus({preventScroll: true});
+          goToSection(document.getElementById('research'));
+        });
+      });
       buttons.forEach((button) => {
         button.addEventListener('click', () => {
           const selectedCategory = button.dataset.category || 'all';
@@ -4246,9 +4785,16 @@
       sidebarElement.style.top = targetTop + 'px';
     }
 
+    // Use layout positions, independent of the section entrance animation.
+    function sectionTop(element) {
+      let top = 0;
+      for (let node = element; node; node = node.offsetParent) top += node.offsetTop;
+      return top;
+    }
+
     function calculateBoundary() {
       offsetList = $hashList.map(function(idx, ele){
-        return $(ele.hash).offset().top
+        return sectionTop(document.querySelector(ele.hash));
       });
       maxScrollHeight = $(document).height() - $(window).height()
     }
@@ -4277,11 +4823,23 @@
       activate($hashList.eq(len-1));
     }
 
-    function activate(ele){
-      if (!ele || !ele.length || ele.hasClass('is-active')) return;
-      $hashList.removeClass('is-active');
-      ele.addClass('is-active');
+    function alignNavHighlight() {
+      const active = document.querySelector('#topQuickNav a.is-active');
+      if (!active) return;
+      const list = active.closest('ul');
+      list.style.setProperty('--active-left', active.parentElement.offsetLeft + 'px');
+      list.style.setProperty('--active-width', active.parentElement.offsetWidth + 'px');
+      requestAnimationFrame(() => list.classList.add('ready'));
     }
+
+    function activate(ele) {
+      if (!ele?.length || ele.hasClass('is-active')) return;
+      $hashList.removeClass('is-active').removeAttr('aria-current');
+      ele.addClass('is-active').attr('aria-current', 'location');
+      document.querySelector('.nav-disclosure span').textContent = ele.text();
+      alignNavHighlight();
+    }
+
 
     function debounce(fn, delay) {
       var timeout = null;
@@ -4438,6 +4996,12 @@
     }
 
     if ('ResizeObserver' in window) {
+      const contentObserver = new ResizeObserver(() => {
+        calculateBoundary();
+        scheduleSidebarDockingMeasure();
+        scheduleScrollUpdate();
+      });
+      contentObserver.observe(document.querySelector('.right-panel'));
       var sidebarDockingObserver = new ResizeObserver(scheduleSidebarDockingMeasure);
       var observedSidebarCard = document.querySelector('.sidebar-glass');
       var observedServicesCard = document.querySelector('#services .section-content-glass');
@@ -4459,19 +5023,44 @@
 
     updateSidebarDockingLayout(true);
 
-    // Smooth navigation
-    $(document).ready(function() {
-      $('.quick-nav .menu-list a').click(function(e) {
-        e.preventDefault();
-        const href = this.getAttribute('href');
-        const target = $(href || '');
-        if (target.length) {
-          $('html, body').animate({
-            scrollTop: target.offset().top - 96
-          }, 800);
-        }
+    function goToSection(target) {
+      const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      window.scrollTo({
+        top: sectionTop(target) - 88,
+        behavior: reduced ? 'instant' : 'smooth'
       });
+    }
+
+    const topNav = document.getElementById('topQuickNav');
+    const disclosure = topNav.querySelector('.nav-disclosure');
+    const closeNavigation = () => disclosure.setAttribute('aria-expanded', 'false');
+    disclosure.addEventListener('click', () => {
+      disclosure.setAttribute('aria-expanded', disclosure.getAttribute('aria-expanded') !== 'true');
     });
+    topNav.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && disclosure.getAttribute('aria-expanded') === 'true') {
+        closeNavigation();
+        disclosure.focus();
+      }
+    });
+    topNav.addEventListener('focusout', event => {
+      if (!topNav.contains(event.relatedTarget)) closeNavigation();
+    });
+    document.addEventListener('click', event => {
+      if (!topNav.contains(event.target)) closeNavigation();
+    });
+    $hashList.on('click', function(event) {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      closeNavigation();
+      goToSection(document.querySelector(this.hash));
+    });
+    window.addEventListener('resize', () => {
+      if (window.innerWidth > 900) closeNavigation();
+      alignNavHighlight();
+    });
+    document.fonts?.ready.then(alignNavHighlight);
+
 
     // BibTeX functionality
     const publicationBibtexData = {
@@ -4623,6 +5212,7 @@
       formatNewsItems();
       buildPublicationCatalog();
       formatSelectedPublicationsText();
+      initializeFigureViewer();
       initializeSelectedWorkFilters();
       initializePublicationViewSwitch();
       initializePublicationYearFilters();
